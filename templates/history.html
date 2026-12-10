@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Diagnosis History{% endblock %}
+{% block body %}
+<section class="container py-5"><div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"><div><span class="eyebrow">FARM RECORDS</span><h1 class="h2 fw-bold mt-2">Diagnosis history</h1></div><div class="d-flex gap-2"><a href="{{ url_for('dashboard') }}" class="btn btn-outline-success">Dashboard</a><a href="{{ url_for('ai_engine_page') }}" class="btn btn-success">New diagnosis</a></div></div>
+<div class="farmer-card p-3 p-md-4">
+{% if records %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Farmer</th><th>Image</th><th>Prediction</th><th>Confidence</th><th>Severity</th><th>Language</th><th>Product</th><th>Report</th></tr></thead><tbody>
+{% for item in records %}<tr><td>{{ item['created_at'] }}</td><td>{{ item['farmer_name'] }}</td><td><a href="{{ url_for('static', filename='uploads/' + item['image_filename']) }}" target="_blank" rel="noopener">View image</a></td><td>{{ item['disease_name'] }}</td><td>{{ item['confidence'] }}%</td><td>{{ item['severity_level'] or 'N/A' }}</td><td>{{ item['language']|upper }}</td><td>{{ item['pesticide_recommended'] }}</td><td><a href="{{ url_for('download_report', record_id=item['id']) }}" class="btn btn-sm btn-outline-success">PDF</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="text-muted mb-0">No diagnosis records yet. Your future diagnoses will appear here.</p>{% endif %}</div></section>
+{% endblock %}

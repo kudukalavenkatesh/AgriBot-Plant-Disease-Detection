@@ -1,0 +1,17 @@
+
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.env
+
+# Local database and generated indexes
+instance/
+
+# User-uploaded images
+static/uploads/*
+!static/uploads/Readme.md
+
+# Large trained model (host separately)
+plant_disease_model_1_latest.pt

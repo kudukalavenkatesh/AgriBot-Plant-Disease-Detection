@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Smart Plant Health Assistant{% endblock %}
+{% block body %}
+<section class="container py-5">
+  <div class="text-center mb-4">
+    <span class="eyebrow">AI-POWERED CROP CARE</span>
+    <h1 class="display-5 fw-bold mt-2">Smart Plant Health Assistant</h1>
+    <p class="lead text-muted">Upload a leaf photo or ask your farming question in your language.</p>
+  </div>
+  {% if error %}<div class="alert alert-danger" role="alert">{{ error }}</div>{% endif %}
+  <div class="row g-4 justify-content-center">
+    <div class="col-lg-8">
+      <div class="farmer-card p-4 p-md-5">
+        <form action="{{ url_for('submit') }}" method="POST" enctype="multipart/form-data" id="diagnosis-form">
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label" for="farmer-name">Farmer name (optional)</label>
+              <input class="form-control form-control-lg" id="farmer-name" name="farmer_name" maxlength="80" placeholder="Your name">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label" for="language">Preferred language</label>
+              <select class="form-select form-select-lg" id="language" name="language">
+                {% for code, item in languages.items() %}<option value="{{ code }}" {% if code == 'en' %}selected{% endif %}>{{ item.name }}</option>{% endfor %}
+              </select>
+            </div>
+          </div>
+          <label class="form-label fw-semibold" for="actual-btn">1. Upload a clear leaf image</label>
+          <input class="form-control form-control-lg" type="file" id="actual-btn" name="image" accept="image/jpeg,image/png,image/webp" required>
+          <img id="preview" class="image-preview mt-3" alt="Selected leaf preview" hidden>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <button class="btn btn-success btn-lg px-4" type="submit" id="analyze-btn">Analyze plant</button>
+            <button class="btn btn-outline-success btn-lg" type="button" id="voice-btn">🎙 Record a question</button>
+          </div>
+          <p class="small text-muted mt-3 mb-0" id="voice-status">2. Voice questions are supported on compatible browsers. You can also type below.</p>
+          <label class="form-label fw-semibold mt-4" for="farmer-question">3. Ask a farming question</label>
+          <textarea class="form-control" id="farmer-question" rows="3" placeholder="Example: How can I prevent this disease?" aria-label="Farming question"></textarea>
+          <div class="d-flex flex-wrap gap-2 mt-2"><button class="btn btn-outline-success" type="button" id="ask-general">Ask question</button><button class="btn btn-outline-secondary" type="button" id="speak-general">Read answer</button></div>
+          <div id="general-answer" class="notice-box mt-3" hidden aria-live="polite"></div>
+          <p class="small text-muted mt-2">For disease-specific answers, analyze a leaf image first. Speech recognition is provided by your browser.</p>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="farmer-card p-4 h-100">
+        <h3 class="h5 fw-bold">Tips for a better result</h3>
+        <ul class="tips-list">
+          <li>Photograph one affected leaf in good daylight.</li>
+          <li>Keep the leaf in focus and fill most of the frame.</li>
+          <li>Avoid shadows, glare and busy backgrounds.</li>
+          <li>Upload a second image if the confidence is low.</li>
+        </ul>
+        <div class="notice-box mt-4">AI results are a screening aid. Confirm important treatment decisions with a local agriculture expert.</div>
+        <a href="{{ url_for('history') }}" class="btn btn-outline-success w-100 mt-4">View diagnosis history</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const fileInput = document.getElementById('actual-btn');
+  const preview = document.getElementById('preview');
+  const form = document.getElementById('diagnosis-form');
+  const analyze = document.getElementById('analyze-btn');
+  const voiceBtn = document.getElementById('voice-btn');
+  const status = document.getElementById('voice-status');
+  const question = document.getElementById('farmer-question');
+  const answerBox = document.getElementById('general-answer');
+  let lastGeneralAnswer = '';
+  document.getElementById('ask-general').addEventListener('click', async () => {
+    if (!question.value.trim()) { status.textContent = 'Type or record a question first.'; return; }
+    status.textContent = 'Preparing an answer…';
+    try {
+      const response = await fetch('{{ url_for("general_assistant_api") }}', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({question:question.value, language:document.getElementById('language').value})});
+      const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Unable to answer.');
+      lastGeneralAnswer = data.answer; answerBox.textContent = data.answer; answerBox.hidden = false; status.textContent = data.translation_fallback ? 'Translation service unavailable; some text may be in English.' : '';
+    } catch (error) { status.textContent = error.message; }
+  });
+  document.getElementById('speak-general').addEventListener('click', () => {
+    if (!lastGeneralAnswer || !('speechSynthesis' in window)) { status.textContent = 'No answer available for playback.'; return; }
+    const locale = {en:'en-IN',te:'te-IN',hi:'hi-IN',ta:'ta-IN',kn:'kn-IN',ml:'ml-IN',mr:'mr-IN'}[document.getElementById('language').value] || 'en-IN';
+    const utterance = new SpeechSynthesisUtterance(lastGeneralAnswer); utterance.lang = locale; window.speechSynthesis.cancel(); window.speechSynthesis.speak(utterance);
+  });
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) { preview.hidden = true; return; }
+    if (!file.type.startsWith('image/')) { fileInput.value = ''; status.textContent = 'Please select an image file.'; return; }
+    preview.src = URL.createObjectURL(file); preview.hidden = false;
+  });
+  form.addEventListener('submit', () => { analyze.disabled = true; analyze.textContent = 'Analyzing…'; });
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    voiceBtn.disabled = true;
+    status.textContent = 'Voice recognition is not available in this browser. Please type your question.';
+    return;
+  }
+  voiceBtn.addEventListener('click', () => {
+    const language = document.getElementById('language').value;
+    const locale = {en:'en-IN',te:'te-IN',hi:'hi-IN',ta:'ta-IN',kn:'kn-IN',ml:'ml-IN',mr:'mr-IN'}[language] || 'en-IN';
+    const recognition = new SpeechRecognition();
+    recognition.lang = locale; recognition.interimResults = false; recognition.maxAlternatives = 1;
+    status.textContent = 'Listening… speak now.'; voiceBtn.disabled = true;
+    recognition.onresult = event => { question.value = event.results[0][0].transcript; status.textContent = 'Voice captured. Submit an image for diagnosis or use the result page to ask follow-up questions.'; };
+    recognition.onerror = () => { status.textContent = 'Could not recognize speech. Please try again or type your question.'; };
+    recognition.onend = () => { voiceBtn.disabled = false; };
+    recognition.start();
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Analytics Dashboard{% endblock %}
+{% block body %}
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <div>
+      <span class="eyebrow">MONITORING & ANALYTICS</span>
+      <h1 class="h2 fw-bold mt-2 mb-0">Plant Health Dashboard</h1>
+    </div>
+    <div class="d-flex gap-2">
+      <a href="{{ url_for('history') }}" class="btn btn-outline-success">Full history</a>
+      <a href="{{ url_for('ai_engine_page') }}" class="btn btn-success">New diagnosis</a>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="farmer-card p-4 h-100">
+        <span class="small text-muted fw-semibold">1. TOTAL DIAGNOSES</span>
+        <div class="display-6 fw-bold mt-2 text-success">{{ metrics.total_diagnoses }}</div>
+        <p class="small text-muted mb-0 mt-1">All screening records saved in SQLite</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="farmer-card p-4 h-100">
+        <span class="small text-muted fw-semibold">2. MOST COMMON DISEASE</span>
+        <div class="h5 fw-bold mt-2 mb-1">{{ metrics.most_common_disease }}</div>
+        <p class="small text-muted mb-0">{{ metrics.most_common_count }} diagnosis count</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="farmer-card p-4 h-100">
+        <span class="small text-muted fw-semibold">3. DIAGNOSES THIS WEEK</span>
+        <div class="display-6 fw-bold mt-2 text-success">{{ metrics.diagnoses_this_week }}</div>
+        <p class="small text-muted mb-0 mt-1">Recorded in the last 7 days</p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="farmer-card p-4 h-100">
+        <span class="small text-muted fw-semibold">4. LANGUAGES USED</span>
+        <div class="display-6 fw-bold mt-2 text-success">{{ metrics.languages_count }}</div>
+        <div class="d-flex flex-wrap gap-1 mt-2">
+          {% for lang in metrics.languages_used %}
+          <span class="badge text-bg-light border">{{ lang.name }} ({{ lang.count }})</span>
+          {% else %}
+          <span class="small text-muted">No language data yet</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="farmer-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 fw-bold mb-0">5. Recent Predictions</h2>
+      <span class="small text-muted">Latest 10 records</span>
+    </div>
+    {% if metrics.recent_predictions %}
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Farmer</th>
+            <th>Prediction</th>
+            <th>Confidence</th>
+            <th>Severity</th>
+            <th>Language</th>
+            <th>Report</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in metrics.recent_predictions %}
+          <tr>
+            <td>{{ item['created_at'] }}</td>
+            <td>{{ item['farmer_name'] }}</td>
+            <td>{{ item['disease_name'] }}</td>
+            <td>{{ item['confidence'] }}%</td>
+            <td>{{ item['severity_level'] or 'N/A' }}</td>
+            <td>{{ item['language']|upper }}</td>
+            <td><a href="{{ url_for('download_report', record_id=item['id']) }}" class="btn btn-sm btn-outline-success">Download PDF</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">No predictions recorded yet. Analyze a leaf image to populate dashboard metrics.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

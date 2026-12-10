@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Supplement Market{% endblock pagetitle %}
+
+{% block body %}
+<section class="container py-5">
+  <div class="text-center mb-5">
+    <span class="eyebrow">REFERENCE PRODUCT CATALOGUE</span>
+    <h1 class="display-5 fw-bold mt-2">Supplements &amp; Fertilizers</h1>
+    <p class="lead text-muted">Reference items from the supplied dataset. Always check the registered product label before use.</p>
+  </div>
+
+  <div class="row g-4">
+    {% for index in range(0, supplement_name | length) %}
+    {% if index != 4 %}
+    <div class="col-sm-6 col-lg-4">
+      <div class="farmer-card p-4 h-100 d-flex flex-column justify-content-between text-center">
+        <div>
+          {% if index in [3, 5, 7, 11, 15, 18, 20, 23, 24, 25, 28, 38] %}
+          <span class="badge text-bg-success mb-3">Fertilizer (Healthy)</span>
+          {% else %}
+          <span class="badge text-bg-warning mb-3">Supplement (Diseased)</span>
+          {% endif %}
+          {% if supplement_image[index] %}
+          <div class="mb-3">
+            <img src="{{ supplement_image[index] }}" alt="{{ supplement_name[index] }}" class="img-fluid rounded" style="max-height: 220px; object-fit: contain;">
+          </div>
+          {% endif %}
+          <h2 class="h6 fw-bold">For {{ disease[index] }}</h2>
+          <p class="small text-muted">{{ supplement_name[index] }}</p>
+        </div>
+        {% if buy[index] %}
+        <a target="_blank" rel="noopener noreferrer" href="{{ buy[index] }}" class="btn btn-success mt-2">View product listing</a>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endblock body %}

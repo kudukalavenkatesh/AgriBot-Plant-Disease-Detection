@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Smart Plant Health Assistant{% endblock %}
+{% block body %}
+<section class="hero-section"><div class="container py-5"><div class="row align-items-center g-5"><div class="col-lg-7">
+  <span class="eyebrow">A PRACTICAL CROP-CARE COMPANION</span><h1 class="hero-title mt-3">Healthier crops start with an informed first step.</h1>
+  <p class="lead text-muted mt-3">Check a leaf image, explore disease guidance, and ask follow-up questions in your preferred language.</p>
+  <div class="d-flex flex-wrap gap-3 mt-4"><a class="btn btn-success btn-lg" href="{{ url_for('ai_engine_page') }}">Check plant health</a><a class="btn btn-outline-success btn-lg" href="{{ url_for('history') }}">View history</a></div>
+  <div class="hero-points mt-4"><span>✓ 39 model classes</span><span>✓ 7 language options</span><span>✓ Voice-ready interface</span></div>
+</div><div class="col-lg-5"><div class="hero-visual"><div class="leaf-orbit">🌿</div><div class="visual-card"><span class="badge text-bg-success">Plant health</span><h2 class="h4 mt-3">Observe · Understand · Act</h2><p class="text-muted mb-0">Use a clear photo and combine AI screening with local agricultural advice.</p></div></div></div></div></div></section>
+<section class="container py-5"><div class="text-center mb-4"><span class="eyebrow">HOW IT WORKS</span><h2 class="fw-bold mt-2">Three simple steps</h2></div><div class="row g-3"><div class="col-md-4"><div class="farmer-card p-4 h-100"><div class="step-icon">1</div><h3 class="h5 fw-bold">Capture a leaf</h3><p class="text-muted mb-0">Upload a clear image of the affected leaf in natural light.</p></div></div><div class="col-md-4"><div class="farmer-card p-4 h-100"><div class="step-icon">2</div><h3 class="h5 fw-bold">Review the result</h3><p class="text-muted mb-0">See the model's predicted class, confidence score and source-based guidance.</p></div></div><div class="col-md-4"><div class="farmer-card p-4 h-100"><div class="step-icon">3</div><h3 class="h5 fw-bold">Ask and learn</h3><p class="text-muted mb-0">Ask follow-up questions, use voice features and revisit your history.</p></div></div></div></section>
+{% endblock %}
