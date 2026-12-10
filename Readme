@@ -1,0 +1,143 @@
+# 🌱 AgriBot – AI-Powered Plant Disease Detection
+
+AgriBot is an AI-powered agriculture assistance application designed to help users identify plant diseases and access useful plant-care guidance. It combines machine learning, web development, and chatbot capabilities to make plant-health information easier to access.
+
+## ✨ Features
+
+- **Plant Disease Detection:** Uses a deep learning model to analyze uploaded plant leaf images and predict possible diseases.
+- **AI-Powered Agriculture Chatbot:** Helps users understand plant-health issues and provides agriculture-related guidance.
+- **Disease Recommendations:** Provides disease-related information and suggested care measures.
+- **Eco-Friendly Guidance:** Offers guidance focused on environmentally conscious plant-care practices.
+- **Web-Based Interface:** Provides an accessible interface for interacting with the plant disease detection system.
+- **Multilingual Assistance:** Designed to make agricultural information more accessible to users.
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Backend | Flask |
+| Frontend | ReactJS, HTML, CSS, JavaScript |
+| Deep Learning | Swin Transformer |
+| Data Processing | NumPy, Pandas |
+| AI Integration | Python-based chatbot integration |
+| Cloud | AWS |
+
+## ⚙️ How It Works
+
+1. The user uploads an image of a plant leaf.
+2. The application processes the uploaded image.
+3. The trained deep learning model analyzes the image.
+4. The system generates a predicted plant disease result.
+5. The application provides relevant plant-care guidance.
+6. Users can interact with the agriculture chatbot for additional assistance.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.x
+- pip
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/kudukalavenkatesh/AgriBot-Plant-Disease-Detection.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd AgriBot-Plant-Disease-Detection
+```
+
+### 3. Create a Virtual Environment
+
+**Windows:**
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**Linux/macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Configure Environment Variables
+
+If the application requires API keys or other credentials, configure them in a local `.env` file using the variable names expected by the application.
+
+**Important:** Never upload API keys, passwords, or other secrets to GitHub.
+
+### 6. Add the Trained Model
+
+The trained model file is excluded from this Git repository because of its large size.
+
+Place the required model file in the project directory:
+
+```text
+plant_disease_model_1_latest.pt
+```
+
+Make sure the model file is available before starting the application.
+
+### 7. Run the Application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+*Note: Follow the application's configured entry point and environment requirements if they differ from these example commands.*
+
+## 📁 Project Highlights
+
+- Flask-based backend application.
+- Deep learning-based plant disease classification.
+- Image processing and prediction workflow.
+- Agriculture-focused chatbot assistance.
+- Plant-care and disease-related recommendations.
+
+## 🔒 Security
+
+- Sensitive environment files are excluded from version control.
+- Local databases and uploaded user images are not included in the repository.
+- The trained model is maintained separately because of its file size.
+
+## 🎯 Future Improvements
+
+- Support for additional crops and plant diseases.
+- Improve prediction accuracy through additional training data.
+- Expand regional language support.
+- Integrate real-time weather information.
+- Deploy the application to a cloud platform.
+- Improve chatbot responses with more agriculture-focused knowledge.
+
+## 👨‍💻 Author
+
+**Venkatesh Kudukala**
+
+- GitHub: [@kudukalavenkatesh](https://github.com/kudukalavenkatesh)
+- LinkedIn: [Venkatesh Kudukala](https://www.linkedin.com/in/venkatesh-kudukala-54b54335a/)
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
